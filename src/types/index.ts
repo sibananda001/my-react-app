@@ -21,6 +21,7 @@ export interface Product {
   description: string;
   imageUrl: string;
   priceLabel: string;
+  tags?: string[];
 }
 
 export interface StoryMetric {
@@ -33,4 +34,29 @@ export interface HomePageData {
   categories: Category[];
   featuredProducts: Product[];
   metrics: StoryMetric[];
+}
+
+export interface AddToCartPayload {
+  productId: string;
+  sku: string;
+  quantity: number;
+}
+
+export interface CartSummary {
+  cartId?: string;
+  itemCount?: number;
+  items?: Array<{
+    productId: string;
+    quantity: number;
+  }>;
+}
+
+export interface CheckoutSessionPayload {
+  cartId?: string;
+}
+
+export interface CheckoutSessionResponse {
+  checkoutUrl?: string;
+  clientSecret?: string;
+  sessionId?: string;
 }

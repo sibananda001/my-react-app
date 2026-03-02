@@ -606,6 +606,14 @@ const categoryProductMap: Record<string, Product[]> = {
   Sale: saleCollections
 };
 
+const trendingProductShowcase: Product[] = [
+  dressCollections[0],
+  sareeCollections[1],
+  blouseCollections[1],
+  accessoryCollections[4],
+  homeDecorCollections[4]
+];
+
 const normalizeTag = (value: string): string => value.trim().toLowerCase();
 
 const HomePage: React.FC = () => {
@@ -1025,40 +1033,57 @@ const HomePage: React.FC = () => {
       <section className="section-block">
         <header>
           <div className="section-heading-block">
-            <span className="section-eyebrow">Curated Departments</span>
-            <h3>Trending Categories</h3>
-            <p>Luxury-led edits designed to feel collected, elevated, and easy to shop.</p>
+            <span className="section-eyebrow">Trending Now</span>
+            <h3>Best-Selling Picks</h3>
+            <p>Direct product highlights that move shoppers straight into real items instead of category promos.</p>
           </div>
-          <a href="#">See all categories</a>
+          <a
+            href="#catalog"
+            onClick={(event) => {
+              event.preventDefault();
+              document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
+          >
+            See all products
+          </a>
         </header>
-        <div className="category-grid">
-          {categories.map((category, index) => (
+        <div className="featured-picks-grid">
+          {trendingProductShowcase.map((product) => (
             <article
-              key={category.id}
-              className={`category-card category-card-${index + 1}`}
+              key={product.id}
+              className="featured-pick-card"
               role="button"
               tabIndex={0}
-              onClick={() => setSelectedCategoryId(category.id)}
+              onClick={() => setSelectedProductId(product.id)}
               onKeyDown={(event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
                   event.preventDefault();
-                  setSelectedCategoryId(category.id);
+                  setSelectedProductId(product.id);
                 }
               }}
             >
-              <div className="category-card-media">
-                <img src={category.imageUrl} alt={category.name} />
+              <div className="featured-pick-media">
+                <img src={product.imageUrl} alt={product.name} />
               </div>
-              <div className="category-card-copy">
-                <div className="category-card-topline">
-                  <span>Curated Edit</span>
-                  <strong>{String(index + 1).padStart(2, '0')}</strong>
+              <div className="featured-pick-copy">
+                <div className="featured-pick-topline">
+                  <span>{product.category}</span>
+                  <strong>{product.priceLabel}</strong>
                 </div>
-                <h4>{category.name}</h4>
-                <p>{category.description}</p>
-                <div className="category-card-footer">
-                  <small>Signature selection</small>
-                  <em>Explore</em>
+                <h4>{product.name}</h4>
+                <p>{product.description}</p>
+                <div className="featured-pick-footer">
+                  <small>{product.sku}</small>
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      void handleAddToCart(product);
+                    }}
+                    disabled={busyProductId === product.id}
+                  >
+                    {busyProductId === product.id ? 'Adding...' : 'Add to Bag'}
+                  </button>
                 </div>
               </div>
             </article>
